@@ -19,6 +19,8 @@
 #include <Uxtheme.h>
 #include <thread>
 #define CheckBox_SexAddon 1
+
+#define IDM_config 2300
 #define Lambda_Launch 2
 #define Scroll_Bar 3
 #define BlackThemeChechMark 4
@@ -41,8 +43,6 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
    
-    INITCOMMONCONTROLSEX icex = { sizeof(icex), ICC_STANDARD_CLASSES|ICC_WIN95_CLASSES};
-    InitCommonControlsEx(&icex);
 	const wchar_t CLASS_NAME[] = L"Lambda Launcher";
 
     WNDCLASS wc = {};
@@ -74,13 +74,19 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     switch (uMsg)
     {
     case WM_CREATE: {
+        INITCOMMONCONTROLSEX icex = { sizeof(INITCOMMONCONTROLSEX), ICC_BAR_CLASSES };
+        InitCommonControlsEx(&icex);
         int i = 0;
-        g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar",  WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
+        g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar", WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
         GameLaunchButton = CreateWindowEx(0, L"BUTTON", L"Launch game", WS_CHILD | WS_VISIBLE, 100, 30, 100, 30, hwnd, (HMENU)(UINT_PTR)Lambda_Launch, hInstance, NULL);
-        HWND ToolBar = CreateWindowEx(0, TOOLBARCLASSNAME, nullptr, WS_CHILD | WS_VISIBLE, 0, 0, 0, 0, hwnd, NULL, hInstance, NULL);
-       // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
-      
+        HWND ToolBar = CreateWindowEx(0, TOOLBARCLASSNAME, nullptr, WS_CHILD | WS_VISIBLE | TBSTYLE_WRAPABLE | TBSTYLE_LIST , 0, 0, 0, 0, hwnd, NULL, hInstance, NULL);
+        TBBUTTON ToolBarButton[] = {
+            { MAKELONG(IDM_config,I_IMAGENONE) , TBSTATE_ENABLED, BTNS_AUTOSIZE | BTNS_BUTTON | BTNS_SHOWTEXT,{ 0 }, 0, (INT_PTR)L"Config" }
+        };
+        SendMessage(ToolBar, TB_BUTTONSTRUCTSIZE, (WPARAM)sizeof(TBBUTTON), 0);
+        SendMessage(ToolBar, TB_ADDBUTTONS, WPARAM(ToolBarButton), (LPARAM)&ToolBarButton);
 
+            // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
         for (const auto& [key, value] : API::API_FUNCTIONS::Get_Addons()) {
             i++;
             HMENU Checkbox = (HMENU)(INT_PTR)(1000 + i);
@@ -183,6 +189,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         MoveWindow(g_Scroll, Width - 20, 0, 20, Height, SWP_NOACTIVATE | SWP_NOZORDER);
         MoveWindow(GameLaunchButton, (Width  / 1.15f) - Width / 100, Height - 80, 100, 40, SWP_NOACTIVATE | SWP_NOZORDER);
         MoveWindow(BlackThemeSwitch, Width / 20, Height - 80, 180, 40, SWP_NOACTIVATE | SWP_NOZORDER);
+        
     };
      return 0;
 
