@@ -1,9 +1,10 @@
 #include <string>
 #include <Windows.h>
-static bool ShowGuiAddonsBox() {
+#include <curl/curl.h>
+static void ShowGuiAddonsBox() { // воид потому что тут не надо делать error handling
 	// MessageBox(nullptr, L"Скачать аддон?", L"Аддон менаджер", IDABORT | IDOK | MB_ICONQUESTION); Прототип!??
 }
 
-static bool DownloadOrUpdate(std::string) {
-	//Later
+static int DownloadOrUpdate(std::string) {
+	//
 }
