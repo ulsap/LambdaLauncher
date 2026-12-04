@@ -14,8 +14,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: configure
-      shell: bash
-      run: ./configure
+
+      run: configure
     - name: make
       run: make
     - name: make check
