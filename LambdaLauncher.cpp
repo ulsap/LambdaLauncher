@@ -79,13 +79,16 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         int i = 0;
         g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar", WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
         GameLaunchButton = CreateWindowEx(0, L"BUTTON", L"Launch game", WS_CHILD | WS_VISIBLE, 100, 30, 100, 30, hwnd, (HMENU)(UINT_PTR)Lambda_Launch, hInstance, NULL);
-        HWND ToolBar = CreateWindowEx(0, TOOLBARCLASSNAME, nullptr, WS_CHILD | WS_VISIBLE | TBSTYLE_WRAPABLE | TBSTYLE_LIST , 0, 0, 0, 0, hwnd, NULL, hInstance, NULL);
-        TBBUTTON ToolBarButton[] = {
-            { MAKELONG(IDM_config,I_IMAGENONE) , TBSTATE_ENABLED, BTNS_AUTOSIZE | BTNS_BUTTON | BTNS_SHOWTEXT,{ 0 }, 0, (INT_PTR)L"Config" }
-        };
-        SendMessage(ToolBar, TB_BUTTONSTRUCTSIZE, (WPARAM)sizeof(TBBUTTON), 0);
-        SendMessage(ToolBar, TB_ADDBUTTONS, WPARAM(ToolBarButton), (LPARAM)&ToolBarButton);
+        HMENU Menu = CreateMenu();
+        
+        HMENU Config = CreatePopupMenu();
+        HMENU InstallOrDelete = CreatePopupMenu();
 
+        AppendMenu(Config, MF_STRING, 3600, L"Config");
+        AppendMenu(Menu, MF_POPUP, (UINT_PTR)Config, L"Config");
+        AppendMenu(Menu, MF_POPUP, (UINT_PTR)InstallOrDelete, L"Addon Manager");
+        AppendMenu(InstallOrDelete, MF_STRING, 3600, L"Install or Delete Addons");
+        SetMenu(hwnd, Menu);
             // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
         for (const auto& [key, value] : API::API_FUNCTIONS::Get_Addons()) {
             i++;
