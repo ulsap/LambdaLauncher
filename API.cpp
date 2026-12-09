@@ -9,14 +9,14 @@
 #include "API.h"
 #include <sstream>
 
-		 std::map<std::string, bool> API::API_FUNCTIONS::Return_Addons(){
+		 std::map<std::string, bool> AddonManager::Return_Addons(){
 			 return Addons;
 		 }
-		 void API::API_FUNCTIONS::Set_Addons(std::string Addon, bool Status) {
+		 void AddonManager::Set_Addons(std::string Addon, bool Status) {
 			 Addons[Addon] = Status;
 		};
 
-		 std::map<std::string, bool> API::API_FUNCTIONS::Get_Addons(){
+		 std::map<std::string, bool> AddonManager::Get_Addons(){
 			int i = 0;
 			char buffer[1000] = {};
 			DWORD sz = sizeof(buffer);
@@ -43,7 +43,7 @@
 			return Addons;
 		};
 
-		 void API::API_FUNCTIONS::Save_Addon_Change() {
+		 void AddonManager::Save_Addon_Change() {
 			 int i = 0;
 			 char buffer[1000] = {};
 			 DWORD sz = sizeof(buffer);
