@@ -18,15 +18,21 @@
 #include "API.h"
 #include <Uxtheme.h>
 #include <thread>
+#include "resource.h"
 #define CheckBox_SexAddon 1
+
+#define IDM_config 2300
 #define Lambda_Launch 2
 #define Scroll_Bar 3
 #define BlackThemeChechMark 4
 bool DarkThemeMode = false;
+int Font = AddFontResourceExW(L"fonts\\GoogleSans-VariableFont_GRAD,opsz,wght.ttf", FR_PRIVATE, nullptr);
+
 HINSTANCE hInstance;
 
 HBRUSH hBrush = GetSysColorBrush(COLOR_WINDOW);
-HFONT hfont = CreateFont(-14, 0, 0, 0, FW_NORMAL, false, false, false, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Segoe UI Variable ");
+
+HFONT hfont = CreateFont(-14, 0, 0, 0, FW_MEDIUM, false, false, false, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Google Sans");
 const UINT Width = 800;
 const UINT Height = 600;
 
@@ -41,8 +47,6 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
    
-    INITCOMMONCONTROLSEX icex = { sizeof(icex), ICC_STANDARD_CLASSES|ICC_WIN95_CLASSES};
-    InitCommonControlsEx(&icex);
 	const wchar_t CLASS_NAME[] = L"Lambda Launcher";
 
     WNDCLASS wc = {};
@@ -50,9 +54,10 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = hInstance;
     wc.lpszClassName = CLASS_NAME;
+    wc.lpszMenuName = MAKEINTRESOURCE(IDR_MENU1);
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     RegisterClass(&wc);
-    HWND hwnd = CreateWindowEx(0, CLASS_NAME, L"Lambda Launcher", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, NULL, NULL, hInstance, NULL);
+    HWND hwnd = CreateWindowEx(0, CLASS_NAME, L"Lambda Launcher", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, NULL, nullptr, hInstance, NULL);
     
   
     ShowWindow(hwnd, nCmdShow);
@@ -60,7 +65,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     SendMessage(GameLaunchButton, WM_SETFONT, (WPARAM)hfont, TRUE);
     SendMessage(BlackThemeSwitch, WM_SETFONT, (WPARAM)hfont, TRUE);
     MSG msg = {};
-    API::API_FUNCTIONS::Get_Addons();
+    AddonManager::Get_Addons();
     while (GetMessage(&msg, NULL, 0, 0) > 0)
     {
         TranslateMessage(&msg);
@@ -74,14 +79,14 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     switch (uMsg)
     {
     case WM_CREATE: {
+        INITCOMMONCONTROLSEX icex = { sizeof(INITCOMMONCONTROLSEX), ICC_BAR_CLASSES };
+        InitCommonControlsEx(&icex);
         int i = 0;
-        g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar",  WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
+        g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar", WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
         GameLaunchButton = CreateWindowEx(0, L"BUTTON", L"Launch game", WS_CHILD | WS_VISIBLE, 100, 30, 100, 30, hwnd, (HMENU)(UINT_PTR)Lambda_Launch, hInstance, NULL);
-        HWND ToolBar = CreateWindowEx(0, TOOLBARCLASSNAME, nullptr, WS_CHILD | WS_VISIBLE, 0, 0, 0, 0, hwnd, NULL, hInstance, NULL);
-       // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
-      
-
-        for (const auto& [key, value] : API::API_FUNCTIONS::Get_Addons()) {
+       
+            // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
+        for (const auto& [key, value] : AddonManager::Get_Addons()) {
             i++;
             HMENU Checkbox = (HMENU)(INT_PTR)(1000 + i);
 
@@ -108,12 +113,12 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             LRESULT Checkboxy = SendMessageA(hW, BM_GETCHECK, 0, 0);
             switch (Checkboxy) {
             case BST_CHECKED: {
-                API::API_FUNCTIONS::Set_Addons(name, 1);
+                AddonManager::Set_Addons(name, 1);
                 break;
 
             };
             case BST_UNCHECKED: {
-                API::API_FUNCTIONS::Set_Addons(name, 0);
+                AddonManager::Set_Addons(name, 0);
                 break;
 
             };
@@ -121,11 +126,9 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         }
         else if (control_id == 2)
         {
-            API::API_FUNCTIONS::Save_Addon_Change();
-            auto feature = std::async(std::launch::async, []() {
-                ShellExecuteA(NULL, "open", R"(steam://rungameid/270370)", "-game lambdawars", NULL, SW_SHOWNORMAL);
-                std::this_thread::sleep_for(std::chrono::seconds(2));
-                }); //UX TIMEOUT
+            AddonManager::Save_Addon_Change();
+            ShellExecuteA(NULL, "open", R"(steam://rungameid/270370)", "-game lambdawars", NULL, SW_SHOWNORMAL);
+                
             PostQuitMessage(0);
             return 0;
         }
@@ -183,6 +186,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         MoveWindow(g_Scroll, Width - 20, 0, 20, Height, SWP_NOACTIVATE | SWP_NOZORDER);
         MoveWindow(GameLaunchButton, (Width  / 1.15f) - Width / 100, Height - 80, 100, 40, SWP_NOACTIVATE | SWP_NOZORDER);
         MoveWindow(BlackThemeSwitch, Width / 20, Height - 80, 180, 40, SWP_NOACTIVATE | SWP_NOZORDER);
+        
     };
      return 0;
 
