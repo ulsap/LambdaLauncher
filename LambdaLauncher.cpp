@@ -26,10 +26,13 @@
 #define Scroll_Bar 3
 #define BlackThemeChechMark 4
 bool DarkThemeMode = false;
+int Font = AddFontResourceExW(L"fonts\\GoogleSans-VariableFont_GRAD,opsz,wght.ttf", FR_PRIVATE, nullptr);
+
 HINSTANCE hInstance;
 
 HBRUSH hBrush = GetSysColorBrush(COLOR_WINDOW);
-HFONT hfont = CreateFont(-14, 0, 0, 0, FW_NORMAL, false, false, false, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Segoe UI Variable ");
+
+HFONT hfont = CreateFont(-14, 0, 0, 0, FW_MEDIUM, false, false, false, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, L"Google Sans");
 const UINT Width = 800;
 const UINT Height = 600;
 

@@ -14,14 +14,11 @@ public:
 			AddonManager::Save_Addon_Change();
 			ShellExecuteA(NULL, "open", R"(steam://rungameid/270370)", "-game lambdawars", NULL, SW_SHOWNORMAL);
 		}
-
-
-		static void CheckboxStatus() {
-
-		}
 	};
 	class UI {
 		public:
+			float Margin;
+			float Padding;
 		class Checkbox {
 
 		private:
@@ -29,7 +26,7 @@ public:
 			std::string Caption;
 		public:
 			
-			bool IsChecked(bool) { return State }
+			bool IsChecked(bool) { return State; };
 			void SetText(std::string Text){
 				Caption = Text;
 			}
