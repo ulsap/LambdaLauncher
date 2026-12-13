@@ -11,6 +11,7 @@
 #endif
 #pragma comment (lib, "comctl32")
 #include <iostream>
+
 #include <future>
 
 #include <windows.h>
@@ -19,6 +20,7 @@
 #include <Uxtheme.h>
 #include <thread>
 #include "resource.h"
+#include "CBaseRender.h"
 #define CheckBox_SexAddon 1
 
 #define IDM_config 2300
@@ -46,7 +48,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
-   
+    Render::Init();
 	const wchar_t CLASS_NAME[] = L"Lambda Launcher";
 
     WNDCLASS wc = {};

@@ -3,7 +3,9 @@
 #include <iostream>
 #include <vector>
 #include <string>
-class Launcher {
+//TODO:REPLACE Main Point to opengl
+
+class Launcher{
 
 public:
 	
@@ -19,25 +21,46 @@ public:
 		public:
 			float Margin;
 			float Padding;
-		class Checkbox {
-
-		private:
-			bool State = false;
-			std::string Caption;
-		public:
-			
-			bool IsChecked(bool) { return State; };
-			void SetText(std::string Text){
-				Caption = Text;
+			void nullMessage() {
+				;
 			}
-			void SetState(bool StateCheck) {
-				State = StateCheck;
-			}
-		};
-		std::vector<Checkbox> Checkboxes;
-		
 	};
 	UI ui;
 };
+
+class Button : public Launcher::UI {
+	public:
+		void OnClick(void *Ptr()) {
+			if (Ptr != nullptr) {
+				Ptr();
+			}
+	}
+
+};
+
+//class ComboButton : public Launcher::UI {
+	//private:
+		//std::vector<std::string> ComboList;
+	//public:
+		//std::vector<std::string> ComboGet(void) { return ComboList; };
+		
+//};
+class EmptyWindow : public Launcher::UI {
+	;
+};
+class Checkbox : public Launcher::UI {
+private:
+	bool State = false;
+	std::string Caption;
+public:
+	bool IsChecked(bool) { return State; };
+	void SetText(std::string Text) {
+		Caption = Text;
+	}
+	void SetState(bool StateCheck) {
+		State = StateCheck;
+	}
+};
+std::vector<Checkbox> Checkboxes;
 
 Launcher app;
