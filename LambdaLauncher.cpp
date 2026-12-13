@@ -74,6 +74,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
         DispatchMessage(&msg);
     }
     return 0;
+ 
 }
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
@@ -86,8 +87,8 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         int i = 0;
         g_Scroll = CreateWindowEx(0, L"SCROLLBAR", L"Scrollbar", WS_CHILD | SBS_VERT, Width - 20, 0, 20, Height, hwnd, (HMENU)(UINT_PTR)Scroll_Bar, hInstance, NULL);
         GameLaunchButton = CreateWindowEx(0, L"BUTTON", L"Launch game", WS_CHILD | WS_VISIBLE, 100, 30, 100, 30, hwnd, (HMENU)(UINT_PTR)Lambda_Launch, hInstance, NULL);
-       
-            // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); BlackTheme Support is depracated
+
+       // BlackThemeSwitch = CreateWindowEx(0, L"BUTTON", L"Black Theme", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE, 100, 630, 180, 30, hwnd, (HMENU)(UINT_PTR)BlackThemeChechMark, hInstance, NULL); // BlackTheme Support is depracated
         for (const auto& [key, value] : AddonManager::Get_Addons()) {
             i++;
             HMENU Checkbox = (HMENU)(INT_PTR)(1000 + i);
