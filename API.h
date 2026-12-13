@@ -1,10 +1,10 @@
 #pragma once
 #include <string>
 #include <map>
-class API {
+class AddonManager {
 
 
-public: class API_FUNCTIONS {
+
 private:
 	static inline std::map<std::string, bool> Addons;
 public:
@@ -12,5 +12,4 @@ public:
 	static std::map<std::string, bool> Return_Addons();
 	static std::map<std::string, bool> Get_Addons();
 	static  void Save_Addon_Change();
-};
 };
