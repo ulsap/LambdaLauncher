@@ -48,7 +48,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
 {
-    Render::Init();
+    Render::Init("LLL");
 	const wchar_t CLASS_NAME[] = L"Lambda Launcher";
 
     WNDCLASS wc = {};

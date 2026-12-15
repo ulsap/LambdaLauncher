@@ -3,38 +3,50 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <CBaseRender.h>
+#include <any>
+
+#include <functional>
 //TODO:REPLACE Main Point to opengl
 
-class Launcher{
+class Launcher {
 
 public:
-	
-	
-	class Functions {
-	public:
-		static void LaunchGame() {
-			AddonManager::Save_Addon_Change();
-			ShellExecuteA(NULL, "open", R"(steam://rungameid/270370)", "-game lambdawars", NULL, SW_SHOWNORMAL);
-		}
-	};
-	class UI {
-		public:
-			float Margin;
-			float Padding;
-			void nullMessage() {
-				;
-			}
-	};
-	UI ui;
+	std::string Title;
+	void SetTitle(std::string NewTitle) {
+		Title = NewTitle;
+	}
 };
 
-class Button : public Launcher::UI {
-	public:
-		void OnClick(void *Ptr()) {
-			if (Ptr != nullptr) {
-				Ptr();
-			}
+class Functions {
+public:
+	static void LaunchGame() {
+		AddonManager::Save_Addon_Change();
+		ShellExecuteA(NULL, "open", R"(steam://rungameid/270370)", "-game lambdawars", NULL, SW_SHOWNORMAL);
 	}
+};
+class UI : public Launcher {
+public:
+	float Margin;
+	float Padding;
+	void nullMessage() {
+
+	}
+	virtual void OnActivation(std::function<std::any(std::any)>) {};
+};
+UI ui;
+
+
+class EmptyWindow : public UI {
+	public:
+		EmptyWindow() {
+			Render::Init(Title);
+		}
+};
+
+class Button : public UI {
+	public:
+		;
 
 };
 
@@ -45,10 +57,8 @@ class Button : public Launcher::UI {
 		//std::vector<std::string> ComboGet(void) { return ComboList; };
 		
 //};
-class EmptyWindow : public Launcher::UI {
-	;
-};
-class Checkbox : public Launcher::UI {
+
+class Checkbox : public UI {
 private:
 	bool State = false;
 	std::string Caption;

@@ -1,15 +1,16 @@
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
+#include <string>
 #include <Windows.h>
 #include "CBaseRender.h"
-	int Render::Init() {
+	int Render::Init(std::string Title) {
 		MessageBoxA(nullptr, "- 1", "", MB_OK);
 		if (!glfwInit()) {
 			return -1;
 			MessageBoxA(nullptr, "- 1", "", MB_OK);
 		}
 		
-		GLFWwindow* EmptyWindow = glfwCreateWindow(800, 600, "Test", NULL, NULL);
+		GLFWwindow* EmptyWindow = glfwCreateWindow(800, 600, Title.c_str(), NULL, NULL);
 		glfwMakeContextCurrent(EmptyWindow);
 		
 		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
